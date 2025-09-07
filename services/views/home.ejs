@@ -1,0 +1,14 @@
+<% layout('layout/user') -%>
+
+        <% if(user) { %>
+            <h1>WELCOME HOME PAGE.<%= user.name %></h1>
+            <form action="/users/home/delete/<%= user.id%>" method="post">
+                <button>cancel</button>
+            </form>
+        <% }else { %>
+            <h1>WELCOME HOME PAGE.</h1>
+        <% } %>
+        <% data.map(element => {  %>
+            <h1><%= element.name %></h1><br>
+        <% }) %>
+
